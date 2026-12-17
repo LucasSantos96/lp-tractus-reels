@@ -534,7 +534,12 @@
             </div></li>
             
           </ol>
-          <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>No Mac, a atualização é manual por enquanto.</strong> Quando sair uma versão nova, baixe o arquivo novo, arraste o app para Aplicativos substituindo o antigo e <strong>rode o comando do Terminal de novo</strong>. Seus perfis, vídeos e conexões continuam no computador.</p></div>
+          <div class="note" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-info"/></svg><div>
+            <p><strong>Quando sair uma versão nova, no Mac.</strong> Não precisa refazer a instalação, só estes quatro passos:</p>
+            <p style="margin-top:8px">1. Feche o app (<kbd>Cmd</kbd> + <kbd>Q</kbd>).<br>2. Baixe o arquivo novo, abra e arraste o app para <strong>Aplicativos</strong>, clicando em <strong>Substituir</strong>.<br>3. <strong>Rode o comando do Terminal de novo</strong> (abaixo). O Mac marca todo arquivo baixado, e sem isso volta o aviso de “danificado”.<br>4. Abra o app.</p>
+            <div class="cmd" style="margin:12px 0"><code>xattr -cr "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+            <p>Seus perfis, vídeos, conexões e o editor preparado continuam no computador. Como o app não tem assinatura da Apple, o Mac pode pedir de novo a permissão do microfone ou do Chaveiro: é só permitir.</p>
+          </div></div>
         </div>
 
         <!-- Windows -->
@@ -1036,7 +1041,7 @@
           </details>
           <details>
             <summary>Como atualizo para uma versão nova?</summary>
-            <div class="a"><p>Por enquanto é manual: baixe o arquivo novo neste guia (ou na página de versões) e instale por cima, como na primeira vez. Seus dados continuam.</p></div>
+            <div class="a"><p>Por enquanto é manual: baixe o arquivo novo neste guia (ou na página de versões) e instale por cima. No Windows, rode o instalador novo; no Linux, troque o arquivo; no Mac, arraste o app para Aplicativos e <strong>rode o comando do Terminal de novo</strong> (passo 2 da instalação). Seus dados continuam.</p></div>
           </details>
         </div>
       </section>
