@@ -507,38 +507,34 @@
               </div>
             </div></li>
             <li><div class="step-body">
-              <h3>Libere a primeira abertura</h3>
-              <p>Abra o app pela pasta Aplicativos. Como o app ainda não tem a assinatura da Apple, o Mac avisa que não conseguiu verificar o desenvolvedor. Clique em <strong>OK</strong> ou <strong>Concluído</strong> e libere assim:</p>
-              <p><strong>macOS 15 (Sequoia) ou mais novo:</strong> abra <strong>Ajustes do Sistema</strong>, entre em <strong>Privacidade e Segurança</strong>, role até o fim e clique em <strong>Abrir Mesmo Assim</strong>. Confirme com a senha do Mac.</p>
+              <h3>Libere o app no Terminal, antes de abrir</h3>
+              <p>O app ainda não tem a assinatura da Apple. Nos Macs com chip Apple (M1, M2, M3, M4), se você abrir direto, o Mac diz que o app está danificado. <strong>Ele não está.</strong> Um comando resolve:</p>
+              <p>1. Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte Enter.<br>2. Clique em Copiar aqui embaixo.<br>3. Cole no Terminal com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte Enter.</p>
+              <div class="cmd"><code>xattr -cr "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+              <p>Se não aparecer nenhuma mensagem, deu certo. Pode fechar o Terminal.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Abra o app</h3>
+              <p>Abra o Tractus Reels pela pasta <strong>Aplicativos</strong>. Se você tentou abrir antes do comando, deve ter visto esta janela. Clique em <strong>Cancelar</strong>, nunca em Mover para o Lixo, e volte ao passo anterior.</p>
               <div class="mock macwin" aria-hidden="true">
                 <div class="bar"><i></i><i></i><i></i></div>
                 <div class="body">
-                  <span class="label">Privacidade e Segurança, Segurança</span>
-                  <div class="row"><span>“Tractus Reels” foi bloqueado para proteger o Mac.</span><span class="pill hl">Abrir Mesmo Assim</span></div>
+                  <span>“Tractus Reels” está danificado e não pode ser aberto. Você deve movê-lo para o Lixo.</span>
+                  <div class="row"><span class="pill">Mover para o Lixo</span><span class="pill hl">Cancelar</span></div>
                 </div>
               </div>
-              <p class="mock-cap">Réplica simplificada. O botão fica disponível por cerca de uma hora depois que você tentou abrir o app.</p>
-              <p><strong>macOS 14 ou anterior:</strong> clique no app com o botão direito (ou Control + clique), escolha <strong>Abrir</strong> e depois <strong>Abrir</strong> de novo.</p>
-            </div></li>
-            <li><div class="step-body">
-              <h3>Se aparecer “o app está danificado”</h3>
-              <p>O app não está danificado: é o Mac desconfiando de um arquivo baixado da internet. Abra o <strong>Terminal</strong> (aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite Terminal e aperte Enter), cole o comando abaixo, aperte Enter e abra o app de novo.</p>
-              <div class="cmd"><code>xattr -cr "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+              <p class="mock-cap">Réplica simplificada. O texto muda um pouco conforme a versão do macOS.</p>
+              <p><strong>Rodou o comando e continua dizendo que está danificado?</strong> Cole este no Terminal, aperte Enter, espere terminar e abra de novo:</p>
+              <div class="cmd"><code>codesign --force --deep --sign - "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+              <p><strong>Apareceu “não foi possível verificar o desenvolvedor”?</strong> Abra Ajustes do Sistema, entre em Privacidade e Segurança, role até o fim e clique em <strong>Abrir Mesmo Assim</strong>.</p>
             </div></li>
             <li><div class="step-body">
               <h3>Permita o microfone quando ele pedir</h3>
               <p>Na primeira vez que você gravar um áudio, o Mac pergunta se o app pode usar o microfone. Clique em <strong>Permitir</strong>. O áudio vira texto no seu próprio computador.</p>
             </div></li>
-            <li><div class="step-body">
-              <h3>Para editar vídeos: instale as ferramentas do editor</h3>
-              <p>A edição automática usa alguns programas gratuitos que o Mac não tem. É uma vez só. No Terminal, cole o primeiro comando, aperte Enter e siga o que ele pedir (ele pede a senha do Mac). Ele instala o Homebrew, um instalador de programas.</p>
-              <div class="cmd"><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code><button type="button" data-copy>Copiar</button></div>
-              <p>Quando terminar, feche o Terminal, abra de novo e cole este:</p>
-              <div class="cmd"><code>brew install python@3.12 node</code><button type="button" data-copy>Copiar</button></div>
-              <p>O Claude Code, que também faz parte do editor, você instala pelo próprio app, nos primeiros passos.</p>
-            </div></li>
+            
           </ol>
-          <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>No Mac, a atualização é manual por enquanto.</strong> Quando sair uma versão nova, baixe o arquivo novo e arraste o app para Aplicativos outra vez, substituindo o antigo. Seus perfis, vídeos e conexões continuam no computador.</p></div>
+          <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>No Mac, a atualização é manual por enquanto.</strong> Quando sair uma versão nova, baixe o arquivo novo, arraste o app para Aplicativos substituindo o antigo e <strong>rode o comando do Terminal de novo</strong>. Seus perfis, vídeos e conexões continuam no computador.</p></div>
         </div>
 
         <!-- Windows -->
@@ -566,12 +562,7 @@
               <h3>Siga o instalador</h3>
               <p>Pode deixar a pasta sugerida. No fim, o instalador cria um atalho na área de trabalho e abre o app.</p>
             </div></li>
-            <li><div class="step-body">
-              <h3>Para editar vídeos: instale as ferramentas do editor</h3>
-              <p>A edição automática usa alguns programas gratuitos que o Windows não tem. É uma vez só. Abra o <strong>PowerShell</strong> (aperte a tecla <kbd>Windows</kbd>, digite PowerShell e aperte Enter), cole o comando abaixo e aperte Enter. Se ele perguntar se aceita os termos, digite <kbd>S</kbd> ou <kbd>Y</kbd>.</p>
-              <div class="cmd"><code>winget install Git.Git; winget install Python.Python.3.12; winget install OpenJS.NodeJS.LTS</code><button type="button" data-copy>Copiar</button></div>
-              <p>O Claude Code, que também faz parte do editor, você instala pelo próprio app, nos primeiros passos. Não precisa fechar o app depois de instalar.</p>
-            </div></li>
+            
             <li><div class="step-body">
               <h3>Pronto</h3>
               <p>Para instalar uma versão nova, rode o instalador novo por cima do atual. Para desinstalar, use <strong>Configurações</strong>, <strong>Aplicativos</strong>, Tractus Reels. Nos dois casos, seus dados continuam no computador.</p>
@@ -599,8 +590,8 @@
             <li><div class="step-body">
               <h3>Para editar vídeos: instale as ferramentas do editor</h3>
               <p>Uma vez só, no terminal:</p>
-              <div class="cmd"><code>sudo apt-get install python3 python3-venv nodejs npm bubblewrap socat</code><button type="button" data-copy>Copiar</button></div>
-              <p>O Claude Code você instala pelo próprio app, nos primeiros passos. As senhas ficam no chaveiro do sistema (GNOME Keyring ou KWallet), que já vem instalado.</p>
+              <div class="cmd"><code>sudo apt-get install bubblewrap socat</code><button type="button" data-copy>Copiar</button></div>
+              <p>O resto o app baixa sozinho, nos primeiros passos. As senhas ficam no chaveiro do sistema (GNOME Keyring ou KWallet), que já vem instalado.</p>
             </div></li>
           </ol>
         </div>
@@ -632,7 +623,7 @@
             <div class="check-body">
               <h3>Entre com a conta Claude</h3>
               <div class="where"><span>Conexões</span><i>›</i><span>Claude</span><i>›</i><span>Entrar com a conta</span></div>
-              <p>O Claude é a inteligência por trás de tudo: conversa, roteiros e edição. Se o card mostrar <strong>Instalar Claude Code</strong>, clique primeiro nele e espere terminar. Depois clique em <strong>Entrar com a conta</strong>: abre uma janela de terminal dentro do app e o navegador pede o login. Entre com a conta da equipe e, de volta ao app, clique em <strong>Concluí</strong>.</p>
+              <p>O Claude é a inteligência por trás de tudo: conversa, roteiros e edição. Para editar vídeos, também serve a conta ChatGPT, no card <strong>ChatGPT</strong>. Se o card mostrar <strong>Instalar Claude Code</strong>, clique primeiro nele e espere terminar. Depois clique em <strong>Entrar com a conta</strong>: abre uma janela de terminal dentro do app e o navegador pede o login. Entre com a conta da equipe e, de volta ao app, clique em <strong>Concluí</strong>.</p>
               <p>Veja onde fica cada conexão na tela. Clique nos números:</p>
             </div>
           </li>
@@ -693,7 +684,7 @@
             <div class="check-body">
               <h3>Prepare o editor de vídeo</h3>
               <div class="where"><span>Conexões</span><i>›</i><span>Editor de vídeo</span><i>›</i><span>Preparar</span></div>
-              <p>Baixa menos de 1 GB, uma vez só, e pode continuar usando o app enquanto isso. Quando terminar, o card mostra <strong>Pronto</strong>. Se aparecer <strong>Faltam programas</strong>, o card lista o que falta: volte ao passo “ferramentas do editor” da instalação.</p>
+              <p>Baixa menos de 1 GB, uma vez só, e pode continuar usando o app enquanto isso. Quando terminar, o card mostra <strong>Pronto</strong>. O app baixa sozinho o que o editor precisa, como Python, Node e o Claude Code. Você não precisa instalar nada por fora no Mac nem no Windows.</p>
             </div>
           </li>
         </ol>
@@ -830,7 +821,7 @@
             <p class="what">Onde o app se liga às contas e ferramentas. As senhas ficam guardadas no cofre do computador.</p>
             <ul class="can">
               <li><span><strong>Conta do perfil:</strong> Instagram e Google Drive.</span></li>
-              <li><span><strong>Inteligência:</strong> Claude (principal), e opcionais como Gemini e ChatGPT.</span></li>
+              <li><span><strong>Inteligência:</strong> Claude (principal), ChatGPT (também edita vídeos, com o Codex) e opcionais como o Gemini.</span></li>
               <li><span><strong>Mídia e coleta:</strong> Apify para as Ideias Virais; Soudza, Pexels e Unsplash para trilhas, vídeos e fotos de apoio.</span></li>
               <li><span><strong>No computador:</strong> Editor de vídeo, Remotion (animações extras) e Whisper (áudio vira texto).</span></li>
             </ul>
@@ -1041,7 +1032,7 @@
           </details>
           <details>
             <summary>O editor de vídeo diz que faltam programas</summary>
-            <div class="a"><p>O card em Conexões lista o que falta e o comando de cada um. Rode o passo “ferramentas do editor” da instalação do seu sistema e clique em <strong>Conferir de novo</strong>. Não precisa fechar o app.</p></div>
+            <div class="a"><p>Clique em <strong>Preparar</strong>: o app baixa Python, Node e o que mais der. Se ainda faltar algo, o card mostra o comando para instalar (no Linux, normalmente <code>bubblewrap</code> e <code>socat</code>). Depois clique em <strong>Conferir de novo</strong>.</p></div>
           </details>
           <details>
             <summary>Como atualizo para uma versão nova?</summary>
