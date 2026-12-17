@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tractus Reels · Guia da equipe</title>
+<!--
+  Guia interno da equipe: baixar, instalar e aprender o app. Arquivo gerado por build.py a partir de fonte.html
+  (docs/release/guia-da-equipe/); edite a fonte e rode o build, não o HTML final.
+  Conceito: uma trilha guiada (trilho lateral com as 6 etapas) e tours sobre prints reais do app, com marcadores
+  numerados e um destaque que percorre cada parte da tela.
+-->
+<style>
+  @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url({{font:outfit}}) format("woff2"); }
+  @font-face { font-family: "Work Sans"; font-weight: 100 900; font-display: swap; src: url({{font:worksans}}) format("woff2"); }
+
+  /* Paleta: modo claro editorial do brandbook Tractus; laranja só para ação, marcadores e progresso. */
+  :root {
+    --paper: #f6f6f6;
+    --card: #ffffff;
+    --ink: #1d1d1b;
+    --ink-2: #5c5c5a;
+    --ink-3: #8a8a88;
+    --line: #dadada;
+    --line-soft: #e9e9e7;
+    --brand: #ff6a00;
+    --brand-text: #b34700;
+    --brand-tint: #ffe1cc;
+    --brand-wash: #fff4ec;
+    --obsidian: #0b0b0b;
+    --ok: #15803d;
+    --ok-tint: #dcf5e4;
+    --warn-tint: #fff4db;
+    --warn-line: #f0c46b;
+    --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --rail-w: 212px;
+    --gap: clamp(24px, 4vw, 56px);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.62 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--brand-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  strong { font-weight: 600; }
+  code, kbd { font-family: var(--font-mono); font-size: 0.86em; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--card); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Moldura da página ---------- */
+  .page { max-width: 1320px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); }
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .logo svg { width: 30px; height: 30px; }
+  .logo b { font: 700 22px/1 var(--font-display); letter-spacing: -0.02em; }
+  .logo span { font: 600 11px/1 var(--font-body); color: var(--brand-text); border: 1px solid var(--brand); border-radius: 5px; padding: 4px 6px; letter-spacing: 0.04em; }
+  .masthead p { color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- Abertura: título + downloads ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--gap); padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px); align-items: start; }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1; letter-spacing: -0.035em; }
+  .hero .lede { margin-top: 22px; font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 34ch; }
+  .route { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 0; max-width: 420px; counter-reset: route; }
+  .route li { counter-increment: route; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+  .route li::before { content: counter(route); font: 700 15px/1 var(--font-display); color: var(--brand-text); }
+  .route a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .route a:hover { color: var(--brand-text); }
+
+  .downloads { display: grid; gap: 12px; }
+  .downloads h2 { font-size: 15px; font-family: var(--font-body); font-weight: 600; color: var(--ink-2); margin-bottom: 2px; }
+  .dl {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 18px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 18px 20px;
+  }
+  .dl[data-mine] { border: 2px solid var(--brand); padding: 17px 17px 17px 19px; box-shadow: 0 10px 30px -18px rgba(255, 106, 0, 0.7); }
+  .dl-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--paper); display: grid; place-items: center; }
+  .dl-icon svg { width: 26px; height: 26px; fill: var(--ink); }
+  .dl h3 { font-size: 21px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .mine-tag { display: none; font: 600 12px/1 var(--font-body); background: var(--brand-tint); color: var(--brand-text); padding: 5px 8px; border-radius: 999px; }
+  .dl[data-mine] .mine-tag { display: inline-block; }
+  .dl p { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+  .dl .limit { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
+    border-radius: 12px; border: 1px solid var(--ink); background: var(--card); color: var(--ink);
+    font: 600 15px/1 var(--font-display); letter-spacing: 0.005em; text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { background: var(--paper); }
+  .btn-primary { background: var(--brand); border-color: var(--brand); color: var(--ink); }
+  .btn-primary:hover { background: #ff7d22; }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dl .btn { min-width: 132px; }
+  .downloads.has-mine .dl:not([data-mine]) .btn-primary { background: var(--card); border-color: var(--ink); }
+  .downloads .done-btn { justify-self: start; margin-top: 8px; }
+  .dl-note { font-size: 14px; color: var(--ink-2); line-height: 1.5; padding: 4px 4px 0; }
+
+  /* ---------- Trilha: trilho lateral + conteúdo ---------- */
+  .trail { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); gap: var(--gap); border-top: 1px solid var(--line); }
+  .rail { position: sticky; top: 0; align-self: start; padding: 40px 0 32px; max-height: 100vh; overflow: auto; }
+  .rail h2 { font: 600 14px/1.3 var(--font-body); color: var(--ink-2); }
+  .rail-count { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+  .rail ol { list-style: none; margin: 20px 0 0; padding: 0; position: relative; }
+  .rail ol::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+  .rail ol::after { content: ""; position: absolute; left: 13px; top: 14px; width: 2px; height: var(--fill, 0%); background: var(--brand); transition: height 0.4s ease; }
+  .rail li { position: relative; z-index: 1; }
+  .rail a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 7px 0; text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 15.5px; }
+  .rail a:hover { color: var(--ink); }
+  .rail .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--line); font: 700 13px/1 var(--font-display); color: var(--ink-2); }
+  .rail .dot svg { display: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .rail a[aria-current="step"] { color: var(--ink); font-weight: 600; }
+  .rail a[aria-current="step"] .dot { border-color: var(--brand); color: var(--brand-text); background: var(--card); }
+  .rail a.is-done .dot { background: var(--brand); border-color: var(--brand); color: var(--ink); }
+  .rail a.is-done .dot span { display: none; }
+  .rail a.is-done .dot svg { display: block; }
+  .rail-help { margin-top: 26px; font-size: 13.5px; color: var(--ink-3); line-height: 1.5; }
+
+  .content { min-width: 0; padding-bottom: 80px; }
+  .stage-section { padding: 56px 0 64px; border-bottom: 1px solid var(--line); scroll-margin-top: 0; }
+  .stage-section:last-of-type { border-bottom: 0; }
+  .section-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: end; margin-bottom: 30px; }
+  .section-num { grid-row: span 2; font: 700 clamp(64px, 8vw, 96px)/0.8 var(--font-display); color: var(--brand); letter-spacing: -0.05em; }
+  .section-head h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -0.025em; }
+  .section-head p { color: var(--ink-2); font-size: 18px; max-width: 60ch; }
+  .prose { max-width: 66ch; }
+  .prose > * + * { margin-top: 14px; }
+  .prose p { color: var(--ink-2); }
+  .prose p strong { color: var(--ink); }
+
+  .done-row { margin-top: 40px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .done-btn { min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1.5px dashed var(--ink-3); background: transparent; color: var(--ink); font: 600 15px/1 var(--font-display); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  .done-btn:hover { border-color: var(--ink); }
+  .done-btn .box { width: 18px; height: 18px; border-radius: 5px; border: 2px solid currentColor; display: grid; place-items: center; }
+  .done-btn .box svg { width: 12px; height: 12px; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .done-btn[aria-pressed="true"] { border-style: solid; border-color: var(--brand); background: var(--brand-wash); }
+  .done-btn[aria-pressed="true"] .box { background: var(--brand); border-color: var(--brand); }
+  .done-btn[aria-pressed="true"] .box svg { opacity: 1; }
+  .done-row .next { color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- Avisos ---------- */
+  .note { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 15.5px; color: var(--ink-2); max-width: 74ch; }
+  .note svg { width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .note strong { color: var(--ink); }
+  .note.warn { background: var(--warn-tint); border-color: var(--warn-line); }
+  .note.warn svg { stroke: #9a6200; }
+
+  /* ---------- Comando para copiar ---------- */
+  .cmd { display: flex; align-items: stretch; background: var(--obsidian); border-radius: 12px; overflow: hidden; max-width: 74ch; }
+  .cmd code { flex: 1; min-width: 0; color: #f2f2f0; padding: 14px 16px; overflow-x: auto; white-space: pre; font-size: 14px; line-height: 1.5; }
+  .cmd button { flex: none; border: 0; border-left: 1px solid #2a2a28; background: #1d1d1b; color: #d8d8d6; font: 600 13px/1 var(--font-body); padding: 0 16px; cursor: pointer; min-width: 84px; }
+  .cmd button:hover { background: #262624; color: #fff; }
+  .cmd button.is-copied { color: #4ade80; }
+
+  /* ---------- Instalação: abas por sistema ---------- */
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--line-soft); border-radius: 14px; margin-bottom: 30px; flex-wrap: wrap; }
+  .tab { border: 0; background: transparent; padding: 10px 18px; border-radius: 10px; font: 600 15px/1 var(--font-display); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .tab svg { width: 16px; height: 16px; fill: currentColor; }
+  .tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+  .tab .mine-tag { display: none; }
+  .tab[data-mine] .mine-tag { display: inline-block; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; max-width: 780px; }
+  ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; padding-bottom: 34px; position: relative; }
+  ol.steps > li::before { content: counter(step); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--ink); font: 700 16px/1 var(--font-display); }
+  ol.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; background: var(--line); }
+  .step-body { display: grid; gap: 12px; padding-top: 6px; min-width: 0; }
+  .step-body h3 { font-size: 21px; letter-spacing: -0.01em; }
+  .step-body p { color: var(--ink-2); max-width: 64ch; }
+  .step-body p strong { color: var(--ink); }
+  .step-body ul { margin: 0; padding-left: 20px; color: var(--ink-2); display: grid; gap: 6px; }
+  .mock-cap { font-size: 13.5px; color: var(--ink-3); }
+
+  /* Réplicas simplificadas das telas do sistema (cores do próprio sistema, não da página). */
+  .mock { border-radius: 12px; overflow: hidden; max-width: 460px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35); border: 1px solid rgba(0, 0, 0, 0.1); }
+  .smartscreen { background: #0b5cad; color: #fff; padding: 20px 22px 16px; display: grid; gap: 10px; font-family: "Segoe UI", var(--font-body); }
+  .smartscreen .t { font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .smartscreen .m { color: rgba(255, 255, 255, 0.9); }
+  .smartscreen .more { text-decoration: underline; }
+  .smartscreen .meta { font-size: 12.5px; color: rgba(255, 255, 255, 0.85); }
+  .smartscreen .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .smartscreen .b { border: 1px solid rgba(255, 255, 255, 0.75); padding: 6px 16px; }
+  .hl { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 3px; }
+  .hl-tag { display: inline-block; margin-left: 8px; font: 700 11px/1 var(--font-body); background: var(--brand); color: var(--ink); padding: 4px 7px; border-radius: 5px; vertical-align: middle; text-decoration: none; }
+  .macwin { background: #ececec; color: #1d1d1b; font-family: -apple-system, "SF Pro Text", var(--font-body); }
+  .macwin .bar { display: flex; gap: 7px; padding: 10px 12px; background: #e0e0e0; border-bottom: 1px solid #d0d0d0; }
+  .macwin .bar i { width: 11px; height: 11px; border-radius: 50%; background: #c4c4c4; display: block; }
+  .macwin .body { padding: 16px 18px; display: grid; gap: 10px; }
+  .macwin .label { color: #6e6e6c; font-size: 12px; }
+  .macwin .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fff; border-radius: 8px; padding: 10px 12px; }
+  .macwin .pill { background: #f2f2f2; border: 1px solid #cfcfcf; border-radius: 6px; padding: 4px 10px; font-size: 12.5px; white-space: nowrap; }
+  .drag { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 26px 18px; background: #f4f4f2; }
+  .drag .item { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; }
+  .drag .app { width: 58px; height: 58px; }
+  .drag .folder { width: 58px; height: 46px; border-radius: 6px; background: #5aa2e6; position: relative; }
+  .drag .folder::before { content: ""; position: absolute; left: 0; top: -6px; width: 24px; height: 10px; border-radius: 4px 4px 0 0; background: #5aa2e6; }
+  .drag .arrow { width: 56px; height: 2px; background: #1d1d1b; position: relative; }
+  .drag .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left-color: #1d1d1b; border-right: 0; }
+
+  /* ---------- Primeiros passos: lista de verificação ---------- */
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 860px; }
+  .check-item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
+  .check-item.is-checked { border-color: var(--brand); background: var(--brand-wash); }
+  .check-box { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); background: var(--card); display: grid; place-items: center; cursor: pointer; padding: 0; margin-top: 1px; }
+  .check-box svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .check-box[aria-checked="true"] { background: var(--brand); border-color: var(--brand); }
+  .check-box[aria-checked="true"] svg { opacity: 1; }
+  .check-body { display: grid; gap: 10px; min-width: 0; }
+  .check-body h3 { font-size: 21px; letter-spacing: -0.01em; }
+  .check-body p { color: var(--ink-2); max-width: 64ch; }
+  .check-body p strong { color: var(--ink); }
+  .where { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); }
+  .where span { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-weight: 500; }
+  .where i { font-style: normal; color: var(--ink-3); }
+  .check-body .shot { max-width: 620px; }
+  .only { display: inline-block; font: 600 12.5px/1 var(--font-body); color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; margin-left: 4px; vertical-align: 3px; }
+
+  /* Print simples (sem tour), ampliável. */
+  .shot { margin: 0; }
+  .shot button { display: block; padding: 0; border: 0; background: var(--obsidian); border-radius: 14px; overflow: hidden; cursor: zoom-in; width: 100%; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.6); }
+  .shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+
+  /* ---------- Tours: print com marcadores numerados e destaque ---------- */
+  .tour { margin: 0; display: grid; gap: 14px; }
+  .tour--side { grid-template-columns: minmax(0, var(--shot-w, 560px)) minmax(0, 1fr); align-items: start; gap: 28px; }
+  .tour--side .tour-media { position: sticky; top: 20px; }
+  .tour-stage { position: relative; background: var(--obsidian); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.7); isolation: isolate; }
+  .tour-stage img { width: 100%; }
+  .spot { position: absolute; z-index: 1; border: 2px solid var(--brand); border-radius: 10px; box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.28), 0 0 0 200vmax rgba(6, 6, 6, 0.62); opacity: 0; pointer-events: none; transition: left 0.38s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.38s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.38s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.38s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s; }
+  .tour.is-touring .spot { opacity: 1; }
+  .pin {
+    position: absolute; z-index: 2; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+    border: 2px solid var(--obsidian); background: var(--brand); color: var(--ink); font: 700 13px/1 var(--font-display);
+    display: grid; place-items: center; cursor: pointer; padding: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .pin:hover { transform: scale(1.12); }
+  .tour.is-touring .pin { opacity: 0.45; }
+  .tour.is-touring .pin[aria-current="true"] { opacity: 1; background: #fff; transform: scale(1.18); }
+  .tour-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 20px; min-height: 76px; }
+  .tour-bar .say { font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+  .tour-bar .say b { color: var(--ink); font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+  .tour-bar .count { font: 700 13px/1 var(--font-display); color: var(--brand-text); display: block; margin-bottom: 4px; }
+  .tour-controls { display: flex; gap: 8px; }
+  .tour-controls .btn { min-height: 42px; padding: 0 16px; }
+  .tour-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; counter-reset: pin; }
+  .tour--side .tour-list { grid-template-columns: 1fr; }
+  .tour--side .tour-bar { grid-template-columns: 1fr; }
+  .tour-list li { counter-increment: pin; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 10px 12px 10px 8px; border-radius: 12px; cursor: pointer; font-size: 15.5px; color: var(--ink-2); line-height: 1.5; }
+  .tour-list li::before { content: counter(pin); width: 26px; height: 26px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-text); display: grid; place-items: center; font: 700 12.5px/1 var(--font-display); margin-top: 1px; }
+  .tour-list li:hover { background: var(--card); }
+  .tour-list li.is-active { background: var(--card); box-shadow: inset 3px 0 0 var(--brand); }
+  .tour-list li.is-active::before { background: var(--brand); color: var(--ink); }
+  .tour-list b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Áreas: réplica do menu do app ---------- */
+  .areas { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .areas-menu { background: var(--obsidian); color: #9d9d9c; padding: 18px 12px; display: grid; gap: 2px; align-content: start; }
+  .areas-menu .group { font: 500 12.5px/1 var(--font-body); color: #6e6e6c; padding: 14px 12px 8px; }
+  .areas-menu .group:first-child { padding-top: 4px; }
+  .area-tab { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: center; text-align: left; border: 0; background: transparent; color: #b7b7b5; padding: 10px 12px; border-radius: 10px; font: 500 15px/1.2 var(--font-body); cursor: pointer; position: relative; }
+  .area-tab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .area-tab:hover { background: #1d1d1b; color: #fff; }
+  .area-tab[aria-selected="true"] { background: #1d1d1b; color: #fff; font-weight: 600; }
+  .area-tab[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--brand); }
+  .area-tab .sub { grid-column: 2; font-size: 12px; color: #6e6e6c; font-weight: 400; margin-top: -4px; }
+  .area-panel { padding: 28px clamp(20px, 3vw, 36px) 32px; display: grid; gap: 20px; align-content: start; min-width: 0; }
+  .area-panel[hidden] { display: none; }
+  .area-panel h3 { font-size: 30px; letter-spacing: -0.02em; }
+  .area-panel .what { font-size: 18px; color: var(--ink-2); max-width: 62ch; margin-top: -10px; }
+  .can { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; max-width: 66ch; }
+  .can li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; color: var(--ink-2); }
+  .can li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--brand); margin-top: 9px; }
+  .can strong { color: var(--ink); }
+  .area-more { font-weight: 600; }
+
+  /* ---------- Exemplos de pedidos ---------- */
+  .asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; max-width: 980px; }
+  .asks h4 { font-size: 18px; margin-bottom: 10px; }
+  .ask { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px 12px 12px 4px; margin-top: 8px; font-size: 15.5px; }
+  .ask q { quotes: none; color: var(--ink); }
+  .ask button { flex: none; border: 0; background: transparent; color: var(--brand-text); font: 600 13px/1 var(--font-body); cursor: pointer; padding: 4px 2px; }
+  .ask button.is-copied { color: var(--ok); }
+
+  /* ---------- Meus Vídeos: subetapas ---------- */
+  .chapter { margin-top: 56px; }
+  .chapter:first-of-type { margin-top: 8px; }
+  .chapter-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .chapter-head .letter { font: 700 15px/1 var(--font-display); color: var(--ink); background: var(--brand-tint); border-radius: 8px; padding: 7px 10px; }
+  .chapter-head h3 { font-size: 26px; letter-spacing: -0.02em; }
+  .chapter > .prose { margin-bottom: 22px; }
+  .folder-path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 15px; margin: 4px 0; }
+  .folder-path span { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .folder-path span:last-child { border-color: var(--brand); background: var(--brand-wash); font-weight: 600; }
+  .folder-path i { font-style: normal; color: var(--ink-3); }
+
+  .status-table { width: 100%; max-width: 860px; border-collapse: collapse; font-size: 15.5px; margin-top: 8px; }
+  .status-table th { text-align: left; font: 600 14px/1.3 var(--font-body); color: var(--ink-3); padding: 0 16px 10px 0; }
+  .status-table td { padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  .status-table td:first-child { white-space: nowrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font-mono); padding: 6px 8px; border-radius: 6px; border: 1px solid; background: var(--obsidian); }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-edit { color: #ff8a3d; border-color: #7a3a10; }
+  .b-wait { color: #ffc24d; border-color: #7a5a10; }
+  .b-sched { color: #8ea8ff; border-color: #2f3f8a; }
+  .b-pub { color: #4ade80; border-color: #1d6b3a; }
+  .b-fail { color: #ff6b6b; border-color: #7a2020; }
+
+  /* ---------- Dúvidas ---------- */
+  .faq { max-width: 820px; display: grid; gap: 10px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+  .faq summary { cursor: pointer; padding: 17px 0; font: 600 17px/1.35 var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 22px; line-height: 0.9; color: var(--brand-text); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { padding: 0 0 18px; color: var(--ink-2); display: grid; gap: 10px; }
+  .paths { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .paths td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); }
+  .paths code { color: var(--ink); word-break: break-all; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-3); font-size: 14px; display: grid; gap: 4px; }
+
+  /* ---------- Ampliar print ---------- */
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(1500px, 96vw); max-height: 94vh; overflow: auto; }
+  .lightbox::backdrop { background: rgba(6, 6, 6, 0.82); }
+  .lightbox img { border-radius: 12px; }
+  .lightbox .close { position: sticky; top: 10px; float: right; margin: 10px 10px -52px 0; z-index: 1; }
+
+  /* ---------- Telas menores ---------- */
+  @media (max-width: 1100px) {
+    .trail { grid-template-columns: minmax(0, 1fr); }
+    .rail { min-width: 0; }
+    .rail { position: sticky; top: 0; z-index: 20; padding: 10px 0; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); max-height: none; overflow: visible; }
+    .rail h2, .rail-count, .rail-help { display: none; }
+    .rail ol { margin: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .rail ol::before, .rail ol::after { display: none; }
+    .rail a { grid-template-columns: 24px auto; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; white-space: nowrap; font-size: 14px; }
+    .rail .dot { width: 24px; height: 24px; font-size: 12px; }
+    .rail a[aria-current="step"] { background: var(--card); }
+    html { scroll-padding-top: 64px; }
+    .tour--side { grid-template-columns: 1fr; }
+    .tour--side .tour-media { position: static; max-width: var(--shot-w, 560px); }
+  }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .areas { grid-template-columns: 1fr; }
+    .areas-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .areas-menu .group { grid-column: 1 / -1; }
+    .tour-list, .asks { grid-template-columns: 1fr; }
+    .tour-bar { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .status-table thead { display: none; }
+    .status-table tr { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .status-table td { border: 0; padding: 0; }
+    .dl { grid-template-columns: 44px minmax(0, 1fr); }
+    .dl-icon { width: 44px; height: 44px; }
+    .dl .btn { grid-column: 1 / -1; }
+    .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 11px; }
+    .check-item { grid-template-columns: 1fr; }
+    .section-head { grid-template-columns: 1fr; }
+    .section-num { grid-row: auto; font-size: 56px; }
+    .masthead p { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .spot, .rail ol::after, .pin { transition: none; }
+  }
+  @media print {
+    .rail, .done-row, .tour-bar, .tabs, .cmd button, .ask button { display: none !important; }
+    .trail { grid-template-columns: 1fr; }
+    [role="tabpanel"][hidden], .area-panel[hidden] { display: grid !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones reutilizados (símbolo Tractus e sistemas). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mark-g" x1="14" y1="2" x2="14" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD278"/><stop offset="1" stop-color="#DC5014"/></linearGradient>
+    <symbol id="mark" viewBox="2 2 24 24">
+      <path d="M8 3H4.5C3.67 3 3 3.67 3 4.5v19c0 .83.67 1.5 1.5 1.5H8c.83 0 1.5-.67 1.5-1.5v-19C9.5 3.67 8.83 3 8 3Z" fill="url(#mark-g)"/>
+      <path d="M12.5 3H25l-6.5 11.5h-6V3Z" fill="url(#mark-g)"/>
+      <path d="M21 17.5h-6.5c-.83 0-1.5.67-1.5 1.5v4.5c0 .83.67 1.5 1.5 1.5H21c.83 0 1.5-.67 1.5-1.5V19c0-.83-.67-1.5-1.5-1.5Z" fill="url(#mark-g)"/>
+    </symbol>
+    <symbol id="app-icon" viewBox="0 0 1024 1024"><rect x="64" y="64" width="896" height="896" rx="200" fill="#161615"/><svg x="176" y="176" width="672" height="672"><use href="#mark"/></svg></symbol>
+    <symbol id="os-mac" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.3c.7-.9 1.2-2 1-3.3-1 .1-2.2.7-2.9 1.6-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></symbol>
+    <symbol id="os-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></symbol>
+    <symbol id="os-linux" viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.4-.4 3.7-1 1.6-2.9 3.7-3 6.2-.1 1.4.5 2.2 1.3 2.6-.3.7-.1 1.6.9 1.9 1.3.4 2.8-.2 3.6-.5.6-.2 1.8-.2 2.4 0 .8.3 2.3.9 3.6.5 1-.3 1.2-1.2.9-1.9.8-.4 1.4-1.2 1.3-2.6-.1-2.5-2-4.6-3-6.2-.8-1.3-.4-2.3-.4-3.7C15.6 3.9 14.2 2 12 2zm-1.6 4a.9 1.1 0 1 1 0 2.2.9 1.1 0 0 1 0-2.2zm3.2 0a.9 1.1 0 1 1 0 2.2.9 1.1 0 0 1 0-2.2zM12 9.2c.9 0 1.9.5 1.9.9s-1 .8-1.9.8-1.9-.4-1.9-.8.9-.9 1.9-.9z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="masthead">
+    <a class="logo" href="#topo" aria-label="Tractus Reels, início do guia"><svg aria-hidden="true"><use href="#mark"/></svg><b>tractus</b><span>REELS</span></a>
+    <p>Guia da equipe, versão 1.5.0</p>
+  </header>
+
+  <!-- 1. Baixar -->
+  <section class="hero" id="topo">
+    <div>
+      <h1>Do download ao seu primeiro Reel aprovado</h1>
+      <p class="lede">Um passo de cada vez, sem precisar entender de tecnologia. Siga na ordem e marque cada etapa quando terminar.</p>
+      <ol class="route" aria-label="O que tem neste guia">
+        <li><a href="#baixar">Baixar o app</a></li>
+        <li><a href="#instalar">Instalar no seu computador</a></li>
+        <li><a href="#primeiros-passos">Primeiros passos</a></li>
+        <li><a href="#areas">O que dá pra fazer em cada área</a></li>
+        <li><a href="#assistente">Assistente, passo a passo</a></li>
+        <li><a href="#meus-videos">Meus Vídeos, passo a passo</a></li>
+      </ol>
+    </div>
+
+    <!-- Links de download (troque aqui quando sair uma versão nova). -->
+    <div class="downloads" id="baixar" data-section="baixar">
+      <h2>Baixe a versão do seu computador</h2>
+      <article class="dl" data-os="mac">
+        <div class="dl-icon"><svg aria-hidden="true"><use href="#os-mac"/></svg></div>
+        <div>
+          <h3>Mac <span class="mine-tag">É o seu computador</span></h3>
+          <p>Mac com chip Apple (M1 em diante) e macOS 12 ou mais novo. Arquivo de 496&nbsp;MB.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/rodrigoscf7/tractusreels/releases/download/v1.5.0/tractus-reels-1.5.0-arm64.dmg"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar para Mac</a>
+      </article>
+      <article class="dl" data-os="win">
+        <div class="dl-icon"><svg aria-hidden="true"><use href="#os-win"/></svg></div>
+        <div>
+          <h3>Windows <span class="mine-tag">É o seu computador</span></h3>
+          <p>Windows 10 ou 11, de 64 bits. Arquivo de 457&nbsp;MB.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/rodrigoscf7/tractusreels/releases/download/v1.5.0/tractus-reels-setup-1.5.0.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar para Windows</a>
+      </article>
+      <article class="dl" data-os="linux">
+        <div class="dl-icon"><svg aria-hidden="true"><use href="#os-linux"/></svg></div>
+        <div>
+          <h3>Linux <span class="mine-tag">É o seu computador</span></h3>
+          <p>Computador Linux de 64 bits. Um arquivo só, sem instalador. Arquivo de 578&nbsp;MB.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/rodrigoscf7/tractusreels/releases/download/v1.5.0/tractus-reels-1.5.0-x86_64.AppImage"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar para Linux</a>
+      </article>
+      <p class="dl-note">Os arquivos ficam no GitHub da Tractus. Entre com a sua conta do GitHub antes de clicar. Se aparecer “Página não encontrada”, sua conta ainda não tem acesso ao projeto: peça acesso a quem cuida do app. <a href="https://github.com/rodrigoscf7/tractusreels/releases">Ver todas as versões</a></p>
+      <button class="done-btn" type="button" data-done="baixar" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>Já baixei o arquivo</span></button>
+    </div>
+  </section>
+
+  <div class="trail">
+    <nav class="rail" aria-label="Etapas do guia">
+      <h2>Seu caminho</h2>
+      <p class="rail-count" data-rail-count>Nenhuma etapa concluída</p>
+      <ol>
+        <li><a href="#topo" data-step="baixar"><span class="dot"><span>1</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>Baixar</a></li>
+        <li><a href="#instalar" data-step="instalar"><span class="dot"><span>2</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>Instalar</a></li>
+        <li><a href="#primeiros-passos" data-step="primeiros-passos"><span class="dot"><span>3</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>Primeiros passos</a></li>
+        <li><a href="#areas" data-step="areas"><span class="dot"><span>4</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>As áreas</a></li>
+        <li><a href="#assistente" data-step="assistente"><span class="dot"><span>5</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>Assistente</a></li>
+        <li><a href="#meus-videos" data-step="meus-videos"><span class="dot"><span>6</span><svg aria-hidden="true"><use href="#i-check"/></svg></span>Meus Vídeos</a></li>
+      </ol>
+      <p class="rail-help">O que você marca fica salvo neste navegador. Pode fechar e voltar depois.</p>
+    </nav>
+
+    <main class="content">
+
+      <!-- 2. Instalar -->
+      <section class="stage-section" id="instalar" data-section="instalar">
+        <div class="section-head">
+          <span class="section-num" aria-hidden="true">2</span>
+          <h2>Instale no seu computador</h2>
+          <p>Mac e Windows instalam de jeitos diferentes. A aba do seu sistema já vem aberta.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Sistema do computador">
+          <button class="tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true" data-os="mac"><svg aria-hidden="true"><use href="#os-mac"/></svg>Mac <span class="mine-tag">o seu</span></button>
+          <button class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1" data-os="win"><svg aria-hidden="true"><use href="#os-win"/></svg>Windows <span class="mine-tag">o seu</span></button>
+          <button class="tab" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1" data-os="linux"><svg aria-hidden="true"><use href="#os-linux"/></svg>Linux <span class="mine-tag">o seu</span></button>
+        </div>
+
+        <!-- Mac -->
+        <div role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+          <ol class="steps">
+            <li><div class="step-body">
+              <h3>Arraste o app para Aplicativos</h3>
+              <p>Abra o arquivo <strong>tractus-reels-1.5.0-arm64.dmg</strong> que você baixou. Na janela que aparece, arraste o ícone do Tractus Reels para a pasta <strong>Aplicativos</strong>.</p>
+              <div class="mock" aria-hidden="true">
+                <div class="drag">
+                  <div class="item"><svg class="app" viewBox="0 0 1024 1024"><use href="#app-icon"/></svg>Tractus Reels</div>
+                  <div class="arrow"></div>
+                  <div class="item"><div class="folder"></div>Aplicativos</div>
+                </div>
+              </div>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Libere o app no Terminal, antes de abrir</h3>
+              <p>O app ainda não tem a assinatura da Apple. Nos Macs com chip Apple (M1, M2, M3, M4), se você abrir direto, o Mac diz que o app está danificado. <strong>Ele não está.</strong> Um comando resolve:</p>
+              <p>1. Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte Enter.<br>2. Clique em Copiar aqui embaixo.<br>3. Cole no Terminal com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte Enter.</p>
+              <div class="cmd"><code>xattr -cr "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+              <p>Se não aparecer nenhuma mensagem, deu certo. Pode fechar o Terminal.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Abra o app</h3>
+              <p>Abra o Tractus Reels pela pasta <strong>Aplicativos</strong>. Se você tentou abrir antes do comando, deve ter visto esta janela. Clique em <strong>Cancelar</strong>, nunca em Mover para o Lixo, e volte ao passo anterior.</p>
+              <div class="mock macwin" aria-hidden="true">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div class="body">
+                  <span>“Tractus Reels” está danificado e não pode ser aberto. Você deve movê-lo para o Lixo.</span>
+                  <div class="row"><span class="pill">Mover para o Lixo</span><span class="pill hl">Cancelar</span></div>
+                </div>
+              </div>
+              <p class="mock-cap">Réplica simplificada. O texto muda um pouco conforme a versão do macOS.</p>
+              <p><strong>Rodou o comando e continua dizendo que está danificado?</strong> Cole este no Terminal, aperte Enter, espere terminar e abra de novo:</p>
+              <div class="cmd"><code>codesign --force --deep --sign - "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+              <p><strong>Apareceu “não foi possível verificar o desenvolvedor”?</strong> Abra Ajustes do Sistema, entre em Privacidade e Segurança, role até o fim e clique em <strong>Abrir Mesmo Assim</strong>.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Permita o microfone quando ele pedir</h3>
+              <p>Na primeira vez que você gravar um áudio, o Mac pergunta se o app pode usar o microfone. Clique em <strong>Permitir</strong>. O áudio vira texto no seu próprio computador.</p>
+            </div></li>
+            
+          </ol>
+          <div class="note" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-info"/></svg><div>
+            <p><strong>Quando sair uma versão nova, no Mac.</strong> Não precisa refazer a instalação, só estes quatro passos:</p>
+            <p style="margin-top:8px">1. Feche o app (<kbd>Cmd</kbd> + <kbd>Q</kbd>).<br>2. Baixe o arquivo novo, abra e arraste o app para <strong>Aplicativos</strong>, clicando em <strong>Substituir</strong>.<br>3. <strong>Rode o comando do Terminal de novo</strong> (abaixo). O Mac marca todo arquivo baixado, e sem isso volta o aviso de “danificado”.<br>4. Abra o app.</p>
+            <div class="cmd" style="margin:12px 0"><code>xattr -cr "/Applications/Tractus Reels.app"</code><button type="button" data-copy>Copiar</button></div>
+            <p>Seus perfis, vídeos, conexões e o editor preparado continuam no computador. Como o app não tem assinatura da Apple, o Mac pode pedir de novo a permissão do microfone ou do Chaveiro: é só permitir.</p>
+          </div></div>
+        </div>
+
+        <!-- Windows -->
+        <div role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+          <ol class="steps">
+            <li><div class="step-body">
+              <h3>Abra o instalador</h3>
+              <p>Dê dois cliques em <strong>tractus-reels-setup-1.5.0.exe</strong>. Se o navegador avisar que o arquivo “não é baixado com frequência”, escolha <strong>Manter</strong>. O app instala só para o seu usuário, sem pedir senha de administrador.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Passe pelo aviso azul do Windows</h3>
+              <p>Aparece a tela “O Windows protegeu o computador”. Ela aparece porque o app ainda não tem assinatura digital. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Só acontece na primeira instalação.</p>
+              <div class="mock" aria-hidden="true">
+                <div class="smartscreen">
+                  <div class="t">O Windows protegeu o computador</div>
+                  <div class="m">O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido.</div>
+                  <div><span class="more hl">Mais informações</span><span class="hl-tag">1º clique</span></div>
+                  <div class="meta">Aplicativo: tractus-reels-setup-1.5.0.exe<br>Editor: Editor desconhecido</div>
+                  <div class="row"><span class="b hl">Executar assim mesmo</span><span class="hl-tag">2º clique</span><span class="b">Não executar</span></div>
+                </div>
+              </div>
+              <p class="mock-cap">Réplica simplificada. O botão “Executar assim mesmo” só aparece depois do clique em “Mais informações”.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Siga o instalador</h3>
+              <p>Pode deixar a pasta sugerida. No fim, o instalador cria um atalho na área de trabalho e abre o app.</p>
+            </div></li>
+            
+            <li><div class="step-body">
+              <h3>Pronto</h3>
+              <p>Para instalar uma versão nova, rode o instalador novo por cima do atual. Para desinstalar, use <strong>Configurações</strong>, <strong>Aplicativos</strong>, Tractus Reels. Nos dois casos, seus dados continuam no computador.</p>
+            </div></li>
+          </ol>
+        </div>
+
+        <!-- Linux -->
+        <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+          <ol class="steps">
+            <li><div class="step-body">
+              <h3>Dê permissão para o arquivo abrir</h3>
+              <p>No gerenciador de arquivos, clique com o botão direito em <strong>tractus-reels-1.5.0-x86_64.AppImage</strong>, vá em <strong>Propriedades</strong>, <strong>Permissões</strong> e marque <strong>Permitir executar como programa</strong>. Ou, no terminal, na pasta do arquivo:</p>
+              <div class="cmd"><code>chmod +x tractus-reels-1.5.0-x86_64.AppImage</code><button type="button" data-copy>Copiar</button></div>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Abra o app</h3>
+              <p>Dê dois cliques no arquivo. Para atualizar, troque o arquivo pelo da versão nova; seus dados continuam no computador.</p>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Se não abrir no Ubuntu 23.10 ou mais novo</h3>
+              <p>O Ubuntu bloqueia uma proteção que o app usa. Libere com o comando abaixo (vale até reiniciar o computador):</p>
+              <div class="cmd"><code>sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0</code><button type="button" data-copy>Copiar</button></div>
+            </div></li>
+            <li><div class="step-body">
+              <h3>Para editar vídeos: instale as ferramentas do editor</h3>
+              <p>Uma vez só, no terminal (o app não consegue instalar isto por você):</p>
+              <div class="cmd"><code>sudo apt-get install bubblewrap socat</code><button type="button" data-copy>Copiar</button></div>
+              <p>O resto o app baixa sozinho, nos primeiros passos. As senhas ficam no chaveiro do sistema (GNOME Keyring ou KWallet), que já vem instalado.</p>
+            </div></li>
+          </ol>
+        </div>
+
+        <div class="done-row">
+          <button class="done-btn" type="button" data-done="instalar" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>O app abriu no meu computador</span></button>
+        </div>
+      </section>
+
+      <!-- 3. Primeiros passos -->
+      <section class="stage-section" id="primeiros-passos" data-section="primeiros-passos">
+        <div class="section-head">
+          <span class="section-num" aria-hidden="true">3</span>
+          <h2>Primeiros passos</h2>
+          <p>Faça uma vez, nesta ordem. Leva uns 15 minutos. Marque cada item quando terminar.</p>
+        </div>
+
+        <ol class="checklist">
+          <li class="check-item" data-check="abrir">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: abra o app e conheça a tela"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Abra o app e conheça a tela</h3>
+              <p>O app abre no <strong>Assistente</strong>. À esquerda fica o menu com todas as áreas; no topo dele, o perfil em que você está trabalhando. Embaixo do menu dá para trocar entre tema escuro e claro.</p>
+              <p>Onde houver um <strong>microfone</strong> ao lado de um campo de texto (roteiros, ajustes, comentários, automações, perfil), você pode falar em vez de digitar. A fala vira texto no seu computador e entra no fim do que já está escrito.</p>
+            </div>
+          </li>
+
+          <li class="check-item" data-check="claude">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: entre com a conta Claude"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Entre com a conta Claude</h3>
+              <div class="where"><span>Conexões</span><i>›</i><span>Claude</span><i>›</i><span>Entrar com a conta</span></div>
+              <p>O Claude é a inteligência por trás de tudo: conversa, roteiros e edição. Para editar vídeos, também serve a conta ChatGPT, no card <strong>ChatGPT</strong>. Se o card mostrar <strong>Instalar Claude Code</strong>, clique primeiro nele e espere terminar. Depois clique em <strong>Entrar com a conta</strong>: abre uma janela de terminal dentro do app e o navegador pede o login. Entre com a conta da equipe e, de volta ao app, clique em <strong>Concluí</strong>.</p>
+              <p>Veja onde fica cada conexão na tela. Clique nos números:</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="tour" data-shot="conexoes" style="margin:18px 0 18px; max-width:900px">
+          <div class="tour-media"><div class="tour-stage"><img data-img="conexoes" {{size:conexoes}} alt="Tela Conexões do app, com os cartões de Instagram, Google Drive, Claude e Editor de vídeo."></div></div>
+          <div class="tour-bar" aria-live="polite"></div>
+          <ol class="tour-list">
+            <li data-rect="claude"><span><b>Claude.</b> Aqui você entra com a conta. Quando estiver certo, aparece “Conectado” em verde.</span></li>
+            <li data-rect="drive"><span><b>Google Drive.</b> Uma conta Google para todos os perfis. É de lá que vêm os vídeos brutos e para lá vão os prontos.</span></li>
+            <li data-rect="instagram"><span><b>Instagram.</b> Uma conexão para cada perfil. Faça depois de criar o perfil.</span></li>
+            <li data-rect="editor"><span><b>Editor de vídeo.</b> Prepare uma vez para o app editar seus vídeos sozinho.</span></li>
+          </ol>
+        </figure>
+
+        <ol class="checklist" start="3">
+          <li class="check-item" data-check="drive">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: conecte o Google Drive"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Conecte o Google Drive</h3>
+              <div class="where"><span>Conexões</span><i>›</i><span>Google Drive</span><i>›</i><span>Conectar</span></div>
+              <p>O navegador abre pedindo a conta Google. Escolha a conta da equipe e autorize. É uma conta só, usada por todos os perfis.</p>
+            </div>
+          </li>
+
+          <li class="check-item" data-check="perfil">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: crie o perfil e faça a entrevista"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Crie o perfil e faça a entrevista</h3>
+              <div class="where"><span>Seletor de perfil, no topo do menu</span><i>›</i><span>Novo perfil</span></div>
+              <p>Um perfil é uma conta do Instagram que vocês cuidam. Ao criar, o app abre o <strong>Meu Perfil</strong> com uma entrevista: tom de voz, público, nicho, objetivos, chamada final, estilo de vídeo. Responda escrevendo, gravando um áudio ou clicando nas opções. Ele salva sozinho; dá para parar e continuar depois.</p>
+              <p><strong>Já usou o app em outro computador?</strong> Com o Google Drive conectado, o app mostra <strong>Perfis encontrados no seu Drive</strong>. Clique em <strong>Restaurar este perfil</strong> e ele traz de volta documentos, memória e, se existirem, roteiros, vídeos e conversas. Nada é alterado no Drive. Depois, conecte o Instagram de novo.</p>
+              <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Meu Perfil"><img data-img="area-perfil" {{size:area-perfil}} alt="Tela Meu Perfil com a pergunta sobre o tom de voz e as opções em cartões." loading="lazy"></button><figcaption>A entrevista, passo a passo. À direita, o resumo do perfil vai se preenchendo.</figcaption></figure>
+            </div>
+          </li>
+
+          <li class="check-item" data-check="pasta">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: vincule a pasta do perfil no Drive"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Vincule a pasta do perfil no Drive</h3>
+              <div class="where"><span>Minha Pasta</span><i>›</i><span>Escolher ou criar pasta</span></div>
+              <p>Escolha a pasta do perfil dentro de <strong>/Instagram/</strong> no Drive, ou clique em <strong>Criar pasta com meu nome</strong>. O app monta as subpastas sozinho. Essa pasta é a cópia do perfil: documentos, memória, roteiros, vídeos e conversas ficam sincronizados nela, e o que você editar lá no Drive o app passa a usar. Se houver conflito, vale a versão do Drive.</p>
+              <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Minha Pasta"><img data-img="pasta" {{size:pasta}} alt="Tela Minha Pasta com a pasta /Instagram/Ana Fitness vinculada e as subpastas." loading="lazy"></button><figcaption>Pasta vinculada: resumo do perfil, memória, ideias, roteiros, vídeos prontos, publicados e brutos.</figcaption></figure>
+            </div>
+          </li>
+
+          <li class="check-item" data-check="instagram">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: conecte o Instagram do perfil"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Conecte o Instagram do perfil</h3>
+              <div class="where"><span>Conexões</span><i>›</i><span>Instagram</span><i>›</i><span>Conectar</span></div>
+              <p>Precisa ser uma <strong>conta profissional</strong> do Instagram. Deixe o app aberto enquanto autoriza no navegador: no fim, o navegador devolve você para o app. É isso que permite agendar posts, ver métricas e responder comentários.</p>
+            </div>
+          </li>
+
+          <li class="check-item" data-check="editor">
+            <button class="check-box" type="button" role="checkbox" aria-checked="false" aria-label="Concluído: prepare o editor de vídeo"><svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div class="check-body">
+              <h3>Prepare o editor de vídeo</h3>
+              <div class="where"><span>Conexões</span><i>›</i><span>Editor de vídeo</span><i>›</i><span>Preparar</span></div>
+              <p>Baixa menos de 1 GB, uma vez só, e pode continuar usando o app enquanto isso. Quando terminar, o card mostra <strong>Pronto</strong>. O app baixa sozinho o que o editor precisa, como Python, Node e o Claude Code. Você não precisa instalar nada por fora no Mac nem no Windows.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="done-row">
+          <button class="done-btn" type="button" data-done="primeiros-passos" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>Terminei os primeiros passos</span></button>
+        </div>
+      </section>
+
+      <!-- 4. Áreas -->
+      <section class="stage-section" id="areas" data-section="areas">
+        <div class="section-head">
+          <span class="section-num" aria-hidden="true">4</span>
+          <h2>O que dá pra fazer em cada área</h2>
+          <p>Este é o menu do app. Clique numa área, do mesmo jeito que faria lá dentro.</p>
+        </div>
+
+        <div class="areas">
+          <div class="areas-menu" role="tablist" aria-orientation="vertical" aria-label="Áreas do app">
+            <p class="group" aria-hidden="true">Seu estúdio</p>
+            <button class="area-tab" role="tab" aria-selected="true" aria-controls="area-metricas" id="at-metricas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></svg>Métricas</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-assistente" id="at-assistente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></svg>Assistente</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-perfil" id="at-perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Meu Perfil</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-ideias" id="at-ideias"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Ideias Virais</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-roteiros" id="at-roteiros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Roteiros</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-videos" id="at-videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Meus Vídeos</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-revisar" id="at-revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Revisar e Aprovar<span class="sub">abre por Meus Vídeos</span></button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-automacoes" id="at-automacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>Automações</button>
+            <p class="group" aria-hidden="true">Apps e conta</p>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-conexoes" id="at-conexoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>Conexões</button>
+            <button class="area-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="area-pasta" id="at-pasta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Minha Pasta</button>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-metricas" aria-labelledby="at-metricas">
+            <h3>Métricas</h3>
+            <p class="what">Como a conta do Instagram está indo, com os números reais do próprio Instagram.</p>
+            <ul class="can">
+              <li><span><strong>Ver o crescimento</strong> de seguidores, visualizações, alcance e engajamento em 7, 30 ou 90 dias.</span></li>
+              <li><span><strong>Descobrir o que mais deu certo:</strong> o ranking dos Reels mais vistos, mais salvos e mais comentados, com o gancho de cada um.</span></li>
+              <li><span><strong>Recriar um sucesso:</strong> o botão Recriar leva o Reel para Roteiros e gera uma versão nova.</span></li>
+              <li><span><strong>Pedir uma análise:</strong> Analisar com IA explica por que a conta cresceu e o que repetir.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Métricas"><img data-img="area-metricas" {{size:area-metricas}} alt="Tela Métricas com indicadores da conta, gráfico de crescimento e ranking de posts." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-assistente" aria-labelledby="at-assistente" hidden>
+            <h3>Assistente</h3>
+            <p class="what">Uma conversa com a IA que conhece o perfil. Você pede do seu jeito e ela faz ou responde.</p>
+            <ul class="can">
+              <li><span><strong>Criar:</strong> ideias, roteiros da semana, ganchos, legendas.</span></li>
+              <li><span><strong>Perguntar:</strong> quantos vídeos esperam aprovação, se o bruto de ontem já baixou, o que mais performou.</span></li>
+              <li><span><strong>Ensinar o seu gosto:</strong> diga uma preferência e ela passa a lembrar.</span></li>
+            </ul>
+            <p><a class="area-more" href="#assistente">Ver o Assistente passo a passo</a></p>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Assistente"><img data-img="assistente" {{size:assistente}} alt="Tela do Assistente com uma conversa." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-perfil" aria-labelledby="at-perfil" hidden>
+            <h3>Meu Perfil</h3>
+            <p class="what">A entrevista que ensina a IA quem é o perfil. Tudo o que o app cria segue o que está aqui.</p>
+            <ul class="can">
+              <li><span><strong>Contar o jeito do perfil:</strong> tom de voz, nicho, público, objetivos, produtos e chamada final.</span></li>
+              <li><span><strong>Escolher estilos de vídeo</strong> clicando nas opções, como tela dividida ou narração com imagens.</span></li>
+              <li><span><strong>Responder por áudio</strong> quando for mais fácil falar do que escrever.</span></li>
+              <li><span><strong>Mudar uma resposta depois</strong> sem refazer a entrevista toda: clique no item do resumo à direita.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Meu Perfil"><img data-img="area-perfil" {{size:area-perfil}} alt="Tela Meu Perfil." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-ideias" aria-labelledby="at-ideias" hidden>
+            <h3>Ideias Virais</h3>
+            <p class="what">Os Reels que estão bombando nos perfis que vocês usam como referência.</p>
+            <ul class="can">
+              <li><span><strong>Acompanhar perfis de referência:</strong> adicione os @ que inspiram o perfil.</span></li>
+              <li><span><strong>Filtrar e ordenar</strong> por período e pelo que teve mais engajamento.</span></li>
+              <li><span><strong>Assistir e entender por que funcionou:</strong> o painel da direita tem as abas <strong>Vídeo</strong> e <strong>Análise</strong>, com o gancho, o roteiro, a edição e como adaptar para o seu perfil, sem copiar.</span></li>
+              <li><span><strong>Aproveitar a ideia:</strong> <strong>Criar roteiro com esta ideia</strong>, <strong>Gerar pauta com esta ideia</strong> ou <strong>Salvar nas minhas referências</strong>.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Ideias Virais"><img data-img="area-ideias" {{size:area-ideias}} alt="Tela Ideias Virais com cards de Reels e o painel Por que funcionou." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-roteiros" aria-labelledby="at-roteiros" hidden>
+            <h3>Roteiros</h3>
+            <p class="what">A pauta da semana, com o roteiro de cada Reel e 10 ideias de abertura.</p>
+            <ul class="can">
+              <li><span><strong>Ver a semana inteira</strong> numa lista, com o status de cada roteiro.</span></li>
+              <li><span><strong>Ler e editar o roteiro</strong> cena por cena, com o tempo de cada parte e a chamada final.</span></li>
+              <li><span><strong>Escolher ganchos:</strong> são 10 aberturas diferentes; cada uma que você marcar vira uma versão do vídeo.</span></li>
+              <li><span><strong>Aprovar e mandar para produção</strong> quando estiver bom.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Roteiros"><img data-img="area-roteiros" {{size:area-roteiros}} alt="Tela Roteiros com a lista da semana, o roteiro aberto e as 10 ideias de abertura." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-videos" aria-labelledby="at-videos" hidden>
+            <h3>Meus Vídeos</h3>
+            <p class="what">A fila de produção: do vídeo bruto até o Reel publicado.</p>
+            <ul class="can">
+              <li><span><strong>Criar vídeos a partir de uma gravação</strong> que está no Drive, em várias versões.</span></li>
+              <li><span><strong>Acompanhar</strong> o que está sendo editado, o que espera você e o que já está agendado. Cada linha tem uma miniatura que toca a gravação original e, depois de editado, o vídeo pronto.</span></li>
+              <li><span><strong>Ver as versões juntas:</strong> as versões do mesmo vídeo ficam numa sanfona, com o resumo do andamento.</span></li>
+              <li><span><strong>Abrir no Instagram</strong> os vídeos já publicados.</span></li>
+              <li><span><strong>Abrir a revisão</strong> de cada vídeo pronto.</span></li>
+              <li><span><strong>Ligar o Modo Auto</strong> se quiser que a IA aprove e agende sozinha.</span></li>
+            </ul>
+            <p><a class="area-more" href="#meus-videos">Ver Meus Vídeos passo a passo</a></p>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Meus Vídeos"><img data-img="area-videos" {{size:area-videos}} alt="Tela Meus Vídeos com indicadores e a lista de vídeos." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-revisar" aria-labelledby="at-revisar" hidden>
+            <h3>Revisar e Aprovar</h3>
+            <p class="what">Onde você assiste ao vídeo pronto e decide se ele sai. Não fica no menu: abre pelo botão <strong>Revisar &amp; Aprovar</strong> em Meus Vídeos.</p>
+            <ul class="can">
+              <li><span><strong>Assistir e comparar aberturas</strong> do mesmo vídeo.</span></li>
+              <li><span><strong>Editar a legenda</strong> do post.</span></li>
+              <li><span><strong>Pedir ajuste em palavras</strong>, com comentário no segundo exato e até um print.</span></li>
+              <li><span><strong>Aprovar do seu jeito:</strong> só aprovar, postar agora ou agendar um horário.</span></li>
+            </ul>
+            <p><a class="area-more" href="#revisar">Ver a revisão passo a passo</a></p>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Revisar e Aprovar"><img data-img="revisar" {{size:revisar}} alt="Tela Revisar e Aprovar com aberturas, legenda, pedido de ajuste e horários de hoje." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-automacoes" aria-labelledby="at-automacoes" hidden>
+            <h3>Automações</h3>
+            <p class="what">Tarefas que o app faz sozinho: responder comentários e produzir Reels na rotina.</p>
+            <ul class="can">
+              <li><span><strong>Comentou, recebeu:</strong> quando alguém comenta uma palavra (como GUIA), o app responde no post e manda o link no Direct.</span></li>
+              <li><span><strong>Rotina semanal:</strong> todo domingo, por exemplo, pesquisa ideias, escreve roteiros e manda para você aprovar.</span></li>
+              <li><span><strong>Testar antes de ligar:</strong> digite um comentário de exemplo e veja qual automação responderia.</span></li>
+              <li><span><strong>Cuidar da conta:</strong> em Ajustes, pausar tudo num clique, horários permitidos e palavras que nunca recebem resposta automática.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Automações"><img data-img="area-automacoes" {{size:area-automacoes}} alt="Tela Automações com um fluxo de comentário para Direct e a prévia no celular." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-conexoes" aria-labelledby="at-conexoes" hidden>
+            <h3>Conexões</h3>
+            <p class="what">Onde o app se liga às contas e ferramentas. As senhas ficam guardadas no cofre do computador.</p>
+            <ul class="can">
+              <li><span><strong>Conta do perfil:</strong> Instagram e Google Drive.</span></li>
+              <li><span><strong>Inteligência:</strong> Claude (principal), ChatGPT (também edita vídeos, com o Codex) e opcionais como o Gemini.</span></li>
+              <li><span><strong>Mídia e coleta:</strong> Apify para as Ideias Virais; Soudza (trilhas e efeitos sonoros que o editor usa), Pexels e Unsplash para vídeos e fotos de apoio.</span></li>
+              <li><span><strong>Voz da narração:</strong> ElevenLabs. Uma chave só para todos os perfis, e cada perfil tem a sua voz: grave a sua ou escolha uma pronta.</span></li>
+              <li><span><strong>No computador:</strong> Editor de vídeo, Remotion (animações extras) e Whisper (áudio vira texto).</span></li>
+              <li><span><strong>GPU na nuvem (opcional):</strong> o Google Colab usa a placa de vídeo da sua conta Google para transcrever e renderizar mais rápido. Ligue a máquina no Colab (Ambiente de execução, Alterar tipo, T4 GPU) e deixe a aba aberta.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Conexões"><img data-img="area-conexoes" {{size:area-conexoes}} alt="Tela Conexões." loading="lazy"></button></figure>
+          </div>
+
+          <div class="area-panel" role="tabpanel" id="area-pasta" aria-labelledby="at-pasta" hidden>
+            <h3>Minha Pasta</h3>
+            <p class="what">A pasta do perfil no Google Drive, organizada pelo app.</p>
+            <ul class="can">
+              <li><span><strong>Vídeos Brutos:</strong> onde você coloca as gravações para editar.</span></li>
+              <li><span><strong>Vídeos prontos:</strong> os editados sobem numerados, 001, 002, 003.</span></li>
+              <li><span><strong>Resumo, memória, ideias e roteiros</strong> do perfil, em documentos que qualquer pessoa da equipe abre no Drive.</span></li>
+              <li><span><strong>Sincronizar agora:</strong> troca os dois lados. O que você mudar no Drive chega ao app, e o que o app criar sobe para o Drive.</span></li>
+            </ul>
+            <figure class="shot"><button type="button" data-zoom aria-label="Ampliar a tela Minha Pasta"><img data-img="area-pasta" {{size:area-pasta}} alt="Tela Minha Pasta." loading="lazy"></button></figure>
+          </div>
+        </div>
+
+        <div class="done-row">
+          <button class="done-btn" type="button" data-done="areas" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>Já conheço as áreas</span></button>
+        </div>
+      </section>
+
+      <!-- 5. Assistente -->
+      <section class="stage-section" id="assistente" data-section="assistente">
+        <div class="section-head">
+          <span class="section-num" aria-hidden="true">5</span>
+          <h2>Assistente, passo a passo</h2>
+          <p>É a tela inicial do app e o jeito mais rápido de pedir qualquer coisa. Clique em <strong>Começar</strong> e vá em <strong>Próximo</strong> para ver cada parte.</p>
+        </div>
+
+        <figure class="tour" data-shot="assistente">
+          <div class="tour-media"><div class="tour-stage"><img data-img="assistente" {{size:assistente}} alt="Tela do Assistente: conversa em que ele criou 2 roteiros, caixa de mensagem embaixo e painel de contexto à direita."></div></div>
+          <div class="tour-bar" aria-live="polite"></div>
+          <ol class="tour-list">
+            <li data-rect="perfil"><span><b>Perfil ativo.</b> Tudo o que você pede vale para este perfil. Clique para trocar de perfil ou criar um novo.</span></li>
+            <li data-rect="resumo"><span><b>Resumo do dia.</b> O Assistente começa contando o que espera por você: vídeos para aprovar e a fila agendada.</span></li>
+            <li data-rect="passos"><span><b>O que ele está fazendo.</b> Enquanto trabalha, ele mostra cada passo, como consultar o perfil ou escrever o roteiro.</span></li>
+            <li data-rect="resposta"><span><b>Resultado pronto para usar.</b> Quando cria algo, aparece um cartão com o resultado e um botão, como <b>Revisar</b>.</span></li>
+            <li data-rect="ajuste"><span><b>Solicitar ajuste.</b> Não gostou? Peça uma mudança nessa resposta sem começar do zero.</span></li>
+            <li data-rect="caixa"><span><b>Caixa de mensagem.</b> Escreva o que precisa do seu jeito, como numa conversa. Enter envia.</span></li>
+            <li data-rect="atalhos"><span><b>Atalhos.</b> Ideias virais, Criar roteiro, Aprovar vídeos e Meu estilo: um clique e ele já começa.</span></li>
+            <li data-rect="anexo"><span><b>Anexar.</b> Mande um guia de marca, o DNA do perfil ou uma imagem de referência.</span></li>
+            <li data-rect="modelo"><span><b>Qual IA responde.</b> Se aparecer “Escolher modelo”, escolha <b>Claude (conta)</b>.</span></li>
+            <li data-rect="microfone"><span><b>Gravar áudio.</b> Fale em vez de digitar. O áudio vira texto no seu computador.</span></li>
+            <li data-rect="contexto"><span><b>Painel de contexto.</b> Atalhos para o perfil, as atividades, a pasta do Drive e as conversas recentes.</span></li>
+            <li data-rect="novoChat"><span><b>Novo chat.</b> Comece uma conversa nova quando mudar de assunto.</span></li>
+          </ol>
+        </figure>
+
+        <div class="chapter">
+          <div class="chapter-head"><h3>Peça assim</h3></div>
+          <div class="prose"><p>Escreva como falaria com alguém da equipe. Ele já sabe quem é o perfil, então não precisa explicar de novo. Clique em <strong>Copiar</strong> e cole na caixa de mensagem.</p></div>
+          <div class="asks">
+            <div>
+              <h4>Para planejar</h4>
+              <div class="ask"><q>Crie 5 roteiros para esta semana sobre sono e energia.</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>Quais ideias virais do nosso nicho apareceram nos últimos 7 dias?</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>Me dê 10 ganchos diferentes para um vídeo sobre café depois das 14h.</q><button type="button" data-copy>Copiar</button></div>
+            </div>
+            <div>
+              <h4>Para acompanhar</h4>
+              <div class="ask"><q>Quantos vídeos estão esperando a minha aprovação?</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>O vídeo bruto que coloquei ontem no Drive já foi baixado?</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>O que mais performou no Instagram este mês, e por quê?</q><button type="button" data-copy>Copiar</button></div>
+            </div>
+            <div>
+              <h4>Para ensinar o seu gosto</h4>
+              <div class="ask"><q>Lembre: nos vídeos deste perfil a legenda é sempre grande e amarela.</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>Não use gírias nos roteiros deste perfil.</q><button type="button" data-copy>Copiar</button></div>
+            </div>
+            <div>
+              <h4>Para revisar</h4>
+              <div class="ask"><q>Mostre os vídeos prontos que estão esperando revisão.</q><button type="button" data-copy>Copiar</button></div>
+              <div class="ask"><q>Deixe a legenda do roteiro 2 mais curta e com uma pergunta no fim.</q><button type="button" data-copy>Copiar</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="done-row">
+          <button class="done-btn" type="button" data-done="assistente" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>Já sei usar o Assistente</span></button>
+        </div>
+      </section>
+
+      <!-- 6. Meus Vídeos -->
+      <section class="stage-section" id="meus-videos" data-section="meus-videos">
+        <div class="section-head">
+          <span class="section-num" aria-hidden="true">6</span>
+          <h2>Meus Vídeos, passo a passo</h2>
+          <p>O caminho de uma gravação até o Reel publicado, em quatro partes.</p>
+        </div>
+
+        <div class="chapter">
+          <div class="chapter-head"><span class="letter">A</span><h3>Coloque o vídeo bruto no Drive</h3></div>
+          <div class="prose">
+            <p><strong>Vídeo bruto</strong> é a gravação original, do jeito que saiu do celular, sem edição. Coloque o arquivo nesta pasta do Drive:</p>
+            <div class="folder-path"><span>Instagram</span><i>/</i><span>Nome do perfil</span><i>/</i><span>Vídeos Brutos</span></div>
+            <p>O app busca vídeos novos uma vez por dia e nunca baixa o mesmo vídeo duas vezes. Para não esperar, clique em <strong>Sincronizar Drive</strong> no topo de Meus Vídeos.</p>
+          </div>
+        </div>
+
+        <div class="chapter">
+          <div class="chapter-head"><span class="letter">B</span><h3>Crie os vídeos a partir do bruto</h3></div>
+          <div class="prose"><p>Em Meus Vídeos, clique em <strong>Criar de bruto</strong>. O editor escolhe as melhores partes da gravação, corta as pausas, coloca legenda e confere o resultado sozinho. Com o Soudza conectado, ele também coloca efeitos sonoros e trilha.</p></div>
+          <figure class="tour tour--side" data-shot="criar" style="--shot-w: 520px">
+            <div class="tour-media"><div class="tour-stage"><img data-img="criar" {{size:criar}} alt="Janela Criar vídeos de bruto do Drive, com um vídeo escolhido, 4 variações, duração de 60 segundos e um briefing escrito."></div></div>
+            <div>
+              <div class="tour-bar" aria-live="polite"></div>
+              <ol class="tour-list" style="margin-top:14px">
+                <li data-rect="bruto"><span><b>Escolha a gravação.</b> Aparecem os vídeos brutos que já vieram do Drive, com a busca por nome no alto. Se não aparecer, clique em Sincronizar Drive.</span></li>
+                <li data-rect="variacoes"><span><b>Quantas versões.</b> De 1 a 10. Cada versão sai com uma abertura diferente, para você escolher a melhor ou testar no Instagram.</span></li>
+                <li data-rect="duracao"><span><b>Duração máxima.</b> 30, 60 ou 90 segundos, ou sem limite. O vídeo pode sair mais curto, nunca mais longo.</span></li>
+                <li data-rect="roteiro"><span><b>Roteiro, se tiver.</b> Ligue a um roteiro da semana ou deixe “Sem roteiro (livre)”.</span></li>
+                <li data-rect="briefing"><span><b>Briefing.</b> Diga em palavras o que quer: ritmo, tom, legenda, o que cortar. É opcional, e dá para falar no microfone do campo.</span></li>
+                <li data-rect="criar"><span><b>Criar.</b> Os vídeos entram na fila e a edição começa. Pode fechar e fazer outra coisa.</span></li>
+              </ol>
+            </div>
+          </figure>
+        </div>
+
+        <div class="chapter">
+          <div class="chapter-head"><span class="letter">C</span><h3>Acompanhe a fila</h3></div>
+          <div class="prose"><p>Cada vídeo aparece numa linha, com uma miniatura, um código (como #01A) e o que está acontecendo com ele. Versões do mesmo vídeo ficam juntas num cartão com sanfona.</p></div>
+          <figure class="tour" data-shot="videos">
+            <div class="tour-media"><div class="tour-stage"><img data-img="videos" {{size:videos}} alt="Tela Meus Vídeos com indicadores, o andamento do vídeo e a lista de vídeos com miniatura, versões em sanfona e status."></div></div>
+            <div class="tour-bar" aria-live="polite"></div>
+            <ol class="tour-list">
+              <li data-rect="criar"><span><b>Criar de bruto.</b> O botão da parte B.</span></li>
+              <li data-rect="sincronizar"><span><b>Sincronizar Drive.</b> Busca agora os vídeos brutos novos.</span></li>
+              <li data-rect="modoAuto"><span><b>Modo Auto.</b> Desligado, nada é publicado sem você. Ligado, a IA aprova e agenda sozinha os vídeos bons. Desligue quando quiser.</span></li>
+              <li data-rect="kpis"><span><b>Resumo da fila.</b> Quantos vídeos estão sendo editados, esperando você, agendados e publicados na semana.</span></li>
+              <li data-rect="pipeline"><span><b>Andamento do vídeo.</b> As etapas do vídeo em destaque, da referência até a publicação, e a porcentagem.</span></li>
+              <li data-rect="abas"><span><b>Filtros.</b> Veja só os que estão em edição, aguardando aprovação, agendados ou publicados.</span></li>
+              <li data-rect="linhaEditando"><span><b>Sendo editado.</b> Mostra a porcentagem. Ver progresso abre os detalhes; Pausar segura a edição.</span></li>
+              <li data-rect="miniatura"><span><b>Miniatura.</b> Clique para assistir. Antes da edição toca a gravação original; depois, o vídeo editado.</span></li>
+              <li data-rect="versoes"><span><b>Versões do mesmo vídeo.</b> Ficam numa sanfona embaixo do cartão: clique para abrir e ver cada uma, com o resumo de quantas estão prontas ou esperando você.</span></li>
+              <li data-rect="instagram"><span><b>Abrir no Instagram.</b> Aparece nos vídeos já publicados e leva direto ao Reel.</span></li>
+            </ol>
+          </figure>
+
+          <table class="status-table" style="margin-top:28px">
+            <caption class="sr-only">O que quer dizer cada etiqueta de status</caption>
+            <thead><tr><th scope="col">Etiqueta</th><th scope="col">O que quer dizer</th><th scope="col">O que fazer</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-edit">EDITANDO 78%</span></td><td>O editor está trabalhando no vídeo.</td><td>Nada. Espere ou veja o progresso.</td></tr>
+              <tr><td><span class="badge b-wait">ESPERANDO VOCÊ</span></td><td>O vídeo está pronto para a sua revisão.</td><td>Revisar &amp; Aprovar.</td></tr>
+              <tr><td><span class="badge b-wait">APROVADO</span></td><td>Aprovado, sem horário marcado.</td><td>Abra a revisão e escolha Postar agora ou Agendar.</td></tr>
+              <tr><td><span class="badge b-sched">AGENDADO</span></td><td>Aprovado, com horário marcado.</td><td>Nada. Ele sai sozinho.</td></tr>
+              <tr><td><span class="badge b-pub">PUBLICADO</span></td><td>Já está no Instagram.</td><td>Abrir no Instagram ou ver métricas.</td></tr>
+              <tr><td><span class="badge b-fail">FALHOU</span></td><td>Algo deu errado na edição ou na publicação.</td><td>Ver detalhes ou Reprocessar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter" id="revisar">
+          <div class="chapter-head"><span class="letter">D</span><h3>Revise e aprove</h3></div>
+          <div class="prose"><p>Clique em <strong>Revisar &amp; Aprovar</strong> num vídeo que está esperando você. À esquerda fica o vídeo para assistir (no print abaixo ele foi cortado); à direita, tudo o que você pode decidir.</p></div>
+          <figure class="tour tour--side" data-shot="revisar" style="--shot-w: 640px">
+            <div class="tour-media"><div class="tour-stage"><img data-img="revisar" {{size:revisar}} alt="Tela Revisar e Aprovar: botões no topo, aberturas do vídeo, legenda do post, pedido de ajuste e horários de hoje."></div></div>
+            <div>
+              <div class="tour-bar" aria-live="polite"></div>
+              <ol class="tour-list" style="margin-top:14px">
+                <li data-rect="aberturas"><span><b>Escolher a abertura.</b> As versões do mesmo vídeo com ganchos diferentes. Clique para assistir cada uma.</span></li>
+                <li data-rect="legenda"><span><b>Legenda do post.</b> O texto que vai junto do Reel. O editor já deixa uma sugestão: se você não editar, o post sai com ela. Editar legenda muda na hora.</span></li>
+                <li data-rect="ajuste"><span><b>Quer mudar algo?</b> Escreva o ajuste do seu jeito, como “legenda maior” ou “corte mais rápido no começo”. Dá para pausar o vídeo e comentar no segundo exato, colar um print e falar no microfone do campo.</span></li>
+                <li data-rect="horarios"><span><b>Publicações de hoje.</b> Os horários do dia e a sugestão de horário para este vídeo.</span></li>
+                <li data-rect="joia"><span><b>Joia.</b> Marque quando o vídeo ficou muito bom: o editor guarda como exemplo e acerta mais nos próximos.</span></li>
+                <li data-rect="descartar"><span><b>Descartar.</b> Joga o vídeo fora. Dá para dizer o motivo.</span></li>
+                <li data-rect="pedirAjuste"><span><b>Pedir ajuste.</b> Manda o que você escreveu para o editor refazer. O vídeo volta para Esperando você quando ficar pronto.</span></li>
+                <li data-rect="aprovar"><span><b>Aprovar.</b> Abre três opções. <b>Só aprovar</b> deixa o vídeo em Aprovados (com o Modo Auto ligado, a IA escolhe o horário). <b>Postar agora</b> publica na hora e pede confirmação, porque não tem desfazer. <b>Agendar…</b> deixa você escolher o horário.</span></li>
+              </ol>
+            </div>
+          </figure>
+          <div class="note" style="margin-top:24px"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>Quanto mais você usa, menos ajuste precisa.</strong> Pedidos que valem sempre (como “legenda sempre grande”) e as joias viram regras do editor para os próximos vídeos do perfil.</p></div>
+        </div>
+
+        <div class="done-row">
+          <button class="done-btn" type="button" data-done="meus-videos" aria-pressed="false"><span class="box"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span data-label>Já sei produzir e aprovar vídeos</span></button>
+        </div>
+      </section>
+
+      <!-- Dúvidas -->
+      <section class="stage-section" id="duvidas">
+        <div class="section-head" style="grid-template-columns:1fr">
+          <h2>Dúvidas comuns</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>O link de download abre “Página não encontrada”</summary>
+            <div class="a"><p>O projeto é privado no GitHub. Entre com a sua conta do GitHub e tente de novo. Se continuar, sua conta ainda não tem acesso: peça a quem cuida do app.</p></div>
+          </details>
+          <details>
+            <summary>Onde ficam meus dados? Perco algo se desinstalar?</summary>
+            <div class="a">
+              <p>O app guarda tudo no seu computador, e o perfil também fica copiado no Google Drive (documentos, memória, roteiros, vídeos e conversas). Desinstalar ou atualizar não apaga nada. As senhas e chaves ficam no cofre do sistema, nunca num arquivo de texto, e não vão para o Drive.</p>
+              <table class="paths"><tbody>
+                <tr><td>Windows</td><td><code>%APPDATA%\Tractus Reels</code></td></tr>
+                <tr><td>Mac</td><td><code>~/Library/Application Support/Tractus Reels</code></td></tr>
+                <tr><td>Linux</td><td><code>~/.config/Tractus Reels</code></td></tr>
+              </tbody></table>
+            </div>
+          </details>
+          <details>
+            <summary>Como levo meu perfil para outro computador?</summary>
+            <div class="a"><p>Instale o app, conecte o <strong>mesmo Google Drive</strong> e, na hora de criar o perfil, clique em <strong>Restaurar este perfil</strong> em “Perfis encontrados no seu Drive”. Depois conecte o Instagram e a conta de IA de novo: logins e chaves não viajam, cada computador conecta os seus.</p></div>
+          </details>
+          <details>
+            <summary>Uma tela diz que não tem modelo de IA</summary>
+            <div class="a"><p>Clique em <strong>Escolher modelo</strong> no topo da tela e escolha <strong>Claude (conta)</strong>. Se não aparecer, volte em Conexões e entre com a conta Claude.</p></div>
+          </details>
+          <details>
+            <summary>O vídeo que coloquei no Drive não aparece</summary>
+            <div class="a"><p>Confira se ele está em <strong>Vídeos Brutos</strong>, dentro da pasta do perfil certo, e clique em <strong>Sincronizar Drive</strong> em Meus Vídeos. Arquivos grandes demoram um pouco para baixar.</p></div>
+          </details>
+          <details>
+            <summary>O editor de vídeo diz que faltam programas</summary>
+            <div class="a"><p>Clique em <strong>Preparar</strong>: o app baixa Python, Node e o que mais der. Se ainda faltar algo, o card mostra o comando para instalar (no Linux, normalmente <code>bubblewrap</code> e <code>socat</code>). Depois clique em <strong>Conferir de novo</strong>.</p></div>
+          </details>
+          <details>
+            <summary>Como atualizo para uma versão nova?</summary>
+            <div class="a"><p>Por enquanto é manual: baixe o arquivo novo neste guia (ou na página de versões) e instale por cima. No Windows, rode o instalador novo; no Linux, troque o arquivo; no Mac, arraste o app para Aplicativos e <strong>rode o comando do Terminal de novo</strong> (passo 2 da instalação). Seus dados continuam.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <p>Tractus Reels 1.5.0, guia interno da equipe. Não divulgue fora da Tractus.</p>
+        <p>As telas foram tiradas do app com um perfil de exemplo (Ana Fitness); os números são de demonstração.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<dialog class="lightbox" aria-label="Tela ampliada">
+  <button class="btn close" type="button" data-close>Fechar</button>
+  <img alt="">
+</dialog>
+
+<script>
+/* Guia da equipe: sistema do visitante, abas, progresso salvo, tours dos prints e ampliação. Sem dependências. */
+(() => {
+  const RECTS = /*{{rects}}*/;
+  const IMAGES = /*{{images}}*/;
+  // Cada print vai uma vez só no arquivo; as telas que o repetem apontam para o mesmo.
+  document.querySelectorAll("img[data-img]").forEach((img) => { img.src = IMAGES[img.dataset.img]; });
+  const STORE_KEY = "tractus-guia-equipe-v1";
+  const STEPS = ["baixar", "instalar", "primeiros-passos", "areas", "assistente", "meus-videos"];
+
+  /* ---------- Progresso salvo no navegador ---------- */
+  let saved = { done: {}, checks: {} };
+  try { saved = Object.assign(saved, JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); } catch (_) {}
+  const persist = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {} };
+
+  /* ---------- Sistema do visitante: destaca o download e abre a aba certa ---------- */
+  function detectOS() {
+    const ua = navigator.userAgent;
+    if (/Android|iPhone|iPad/i.test(ua)) return null;
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/mac/i.test(p) || /Macintosh/.test(ua)) return "mac";
+    if (/win/i.test(p) || /Windows/.test(ua)) return "win";
+    if (/linux/i.test(p) || /Linux/.test(ua)) return "linux";
+    return null;
+  }
+  const os = detectOS();
+  if (os) {
+    const card = document.querySelector(`.dl[data-os="${os}"]`);
+    card.setAttribute("data-mine", "");
+    card.parentElement.classList.add("has-mine");
+    card.parentElement.insertBefore(card, card.parentElement.querySelector(".dl"));
+    document.querySelector(`.tab[data-os="${os}"]`).setAttribute("data-mine", "");
+  }
+
+  /* ---------- Abas (instalação e áreas): clique e setas do teclado ---------- */
+  function setupTabs(list, onSelect) {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+      if (onSelect) onSelect(tab);
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const next = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (next) { e.preventDefault(); select(tabs[(i + next + tabs.length) % tabs.length], true); }
+        if (e.key === "Home") { e.preventDefault(); select(tabs[0], true); }
+        if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
+    return select;
+  }
+  const osTabs = document.querySelector('.tabs[role="tablist"]');
+  const selectOS = setupTabs(osTabs);
+  if (os) selectOS(osTabs.querySelector(`[data-os="${os}"]`), false);
+  setupTabs(document.querySelector(".areas-menu"));
+
+  /* ---------- Trilho: etapa atual (rolagem) e etapas concluídas ---------- */
+  const railLinks = Object.fromEntries([...document.querySelectorAll(".rail a")].map((a) => [a.dataset.step, a]));
+  const railList = document.querySelector(".rail ol");
+  const railCount = document.querySelector("[data-rail-count]");
+
+  function renderProgress() {
+    const total = STEPS.filter((s) => saved.done[s]).length;
+    STEPS.forEach((s) => railLinks[s].classList.toggle("is-done", !!saved.done[s]));
+    railCount.textContent = total === 0 ? "Nenhuma etapa concluída" : total === STEPS.length ? "Tudo pronto. Bom trabalho!" : `${total} de ${STEPS.length} etapas concluídas`;
+    let last = -1;
+    STEPS.forEach((s, i) => { if (saved.done[s]) last = i; });
+    railList.style.setProperty("--fill", last < 0 ? "0%" : `${(last / (STEPS.length - 1)) * 100}%`);
+    document.querySelectorAll("[data-done]").forEach((btn) => btn.setAttribute("aria-pressed", String(!!saved.done[btn.dataset.done])));
+  }
+  document.querySelectorAll("[data-done]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      saved.done[btn.dataset.done] = !saved.done[btn.dataset.done];
+      persist();
+      renderProgress();
+    });
+  });
+
+  const sections = STEPS.map((s) => document.querySelector(`[data-section="${s}"]`));
+  const markCurrent = () => {
+    const line = window.innerHeight * 0.35;
+    let current = STEPS[0];
+    sections.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) current = STEPS[i]; });
+    STEPS.forEach((s) => (s === current ? railLinks[s].setAttribute("aria-current", "step") : railLinks[s].removeAttribute("aria-current")));
+    // No celular o trilho vira uma faixa rolável: só rola de lado, nunca a página.
+    if (window.matchMedia("(max-width: 1100px)").matches) railList.scrollLeft = railLinks[current].parentElement.offsetLeft - 16;
+  };
+  let ticking = false;
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { markCurrent(); ticking = false; }); } }, { passive: true });
+
+  /* ---------- Lista dos primeiros passos ---------- */
+  document.querySelectorAll(".check-item").forEach((item) => {
+    const box = item.querySelector(".check-box");
+    const key = item.dataset.check;
+    const paint = () => {
+      box.setAttribute("aria-checked", String(!!saved.checks[key]));
+      item.classList.toggle("is-checked", !!saved.checks[key]);
+    };
+    box.addEventListener("click", () => { saved.checks[key] = !saved.checks[key]; persist(); paint(); });
+    paint();
+  });
+
+  /* ---------- Copiar comandos e exemplos ---------- */
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const source = btn.parentElement.querySelector("code, q");
+      const text = source.textContent.trim();
+      try { await navigator.clipboard.writeText(text); }
+      catch (_) {
+        const area = Object.assign(document.createElement("textarea"), { value: text });
+        document.body.append(area); area.select(); document.execCommand("copy"); area.remove();
+      }
+      btn.textContent = "Copiado";
+      btn.classList.add("is-copied");
+      setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("is-copied"); }, 1800);
+    });
+  });
+
+  /* ---------- Tours: marcadores, destaque e Anterior/Próximo ---------- */
+  document.querySelectorAll(".tour").forEach((fig) => {
+    const rects = RECTS[fig.dataset.shot] || {};
+    const stage = fig.querySelector(".tour-stage");
+    const bar = fig.querySelector(".tour-bar");
+    const items = [...fig.querySelectorAll(".tour-list li")];
+    const spot = Object.assign(document.createElement("div"), { className: "spot" });
+    stage.append(spot);
+    let index = -1;
+
+    const pins = items.map((li, i) => {
+      const [x, y, w, h] = rects[li.dataset.rect];
+      li.dataset.box = [x, y, w, h].join(",");
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "pin";
+      pin.textContent = String(i + 1);
+      pin.setAttribute("aria-label", `Parte ${i + 1}: ${li.querySelector("b").textContent.replace(/\.$/, "")}`);
+      // Marcador no canto de cima à esquerda da parte, sem sair da imagem.
+      pin.style.left = `${Math.min(97, Math.max(3, x))}%`;
+      pin.style.top = `${Math.min(96, Math.max(4, y))}%`;
+      pin.addEventListener("click", () => go(i));
+      stage.append(pin);
+      li.addEventListener("click", () => go(i, true));
+      return pin;
+    });
+
+    bar.innerHTML =
+      '<div class="say"></div><div class="tour-controls">' +
+      '<button class="btn" type="button" data-prev>Anterior</button>' +
+      '<button class="btn btn-primary" type="button" data-next>Começar</button></div>';
+    const say = bar.querySelector(".say");
+    const prev = bar.querySelector("[data-prev]");
+    const next = bar.querySelector("[data-next]");
+    prev.addEventListener("click", () => go(index - 1));
+    next.addEventListener("click", () => (index === items.length - 1 ? stop() : go(index + 1)));
+
+    function idle() {
+      say.innerHTML = `<b>${items.length} partes marcadas nesta tela.</b> Clique em Começar ou num número para ver cada uma.`;
+      prev.hidden = true;
+      next.textContent = "Começar";
+    }
+
+    function go(i, fromList) {
+      index = Math.max(0, Math.min(items.length - 1, i));
+      const [x, y, w, h] = items[index].dataset.box.split(",").map(Number);
+      Object.assign(spot.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+      fig.classList.add("is-touring");
+      pins.forEach((p, k) => p.setAttribute("aria-current", String(k === index)));
+      items.forEach((li, k) => li.classList.toggle("is-active", k === index));
+      say.innerHTML = `<span class="count">${index + 1} de ${items.length}</span>${items[index].querySelector("span").innerHTML}`;
+      prev.hidden = index === 0;
+      next.textContent = index === items.length - 1 ? "Terminar" : "Próximo";
+      // Vindo da lista, traz o print para a tela se ele estiver fora de vista.
+      if (fromList) {
+        const r = stage.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) stage.scrollIntoView({ block: "center" });
+      }
+    }
+
+    function stop() {
+      index = -1;
+      fig.classList.remove("is-touring");
+      pins.forEach((p) => p.setAttribute("aria-current", "false"));
+      items.forEach((li) => li.classList.remove("is-active"));
+      idle();
+    }
+
+    idle();
+  });
+
+  /* ---------- Ampliar prints ---------- */
+  const box = document.querySelector(".lightbox");
+  const boxImg = box.querySelector("img");
+  document.querySelectorAll("[data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      boxImg.src = img.src;
+      boxImg.alt = img.alt;
+      box.showModal();
+    });
+  });
+  box.querySelector("[data-close]").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+
+  renderProgress();
+  markCurrent();
+})();
+</script>
+</body>
+</html>
